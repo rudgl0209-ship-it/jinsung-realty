@@ -175,4 +175,24 @@ for(const e of ['pointerdown','pointerup','touchend','mousedown','click','keydow
 document.addEventListener('visibilitychange',()=>{if(document.hidden){hid=!a.paused;a.pause()}else if(hid)on()});
 addEventListener('pageshow',on);on();t()})()
 </script>
+<script>
+/* 화면이 저절로 천천히 끝까지 내려간다. FIRST와 REST는 1초에 움직이는 거리(화면 높이의 몇 배)
+   손님이 만지거나 직접 내리면 잠깐 멈췄다가 이어 가고, 위로 올리거나 메뉴·전화·문자를 누르면 그만둔다 */
+(()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const FIRST=.17,REST=.09,hero=document.getElementById('hero');let pos=scrollY,last=0,v=0,wait=performance.now()+3000,held=false,stop=false;
+const later=ms=>{wait=Math.max(wait,performance.now()+ms);v=0};
+addEventListener('pointerdown',()=>{held=true},{passive:true});
+for(const e of ['pointerup','touchend','pointercancel','touchcancel'])addEventListener(e,x=>{if(x.type=='pointercancel'&&x.pointerType=='touch')return;held=false;later(2000)},{passive:true});
+let from=0;addEventListener('touchstart',()=>{held=true;from=scrollY},{passive:true});addEventListener('touchend',()=>{if(scrollY<from-30)stop=true},{passive:true});
+addEventListener('wheel',e=>{if(e.deltaY<0)stop=true;later(4000)},{passive:true});
+addEventListener('keydown',e=>{if(['ArrowUp','PageUp','Home','Escape','Tab'].includes(e.key))stop=true;later(4000)});
+addEventListener('click',e=>{if(e.target.closest('a'))stop=true});
+const step=now=>{if(stop)return;const dt=Math.min(.05,(now-last)/1000);last=now;
+ const y=scrollY,end=document.documentElement.scrollHeight-innerHeight;
+ if(Math.abs(y-pos)>4){if(y<pos-60){stop=true;return}pos=y;later(4000)}
+ if(!held&&now>wait){const goal=innerHeight*(y<hero.offsetHeight-innerHeight?FIRST:REST);v+=(goal-v)*Math.min(1,dt*1.5);pos=Math.min(end,pos+v*dt);scrollTo({top:pos,behavior:'instant'});if(pos>=end-1)return}
+ else pos=y;
+ requestAnimationFrame(step)};
+requestAnimationFrame(n=>{last=n;step(n)})})()
+</script>
 </body></html>
