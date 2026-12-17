@@ -51,7 +51,7 @@ h1 span{display:block}@keyframes rise{from{clip-path:inset(0 0 100% 0);transform
 .vow .in{width:100%}.vow p{font-family:"Noto Serif KR",serif;letter-spacing:-.045em;font-size:calc(clamp(28px,4.7vw,74px)*var(--title-scale));line-height:1.52;max-width:17.5em}
 .vow span{background:linear-gradient(90deg,var(--ink) calc(var(--p,1)*112% - 12%),rgba(238,240,244,.2) calc(var(--p,1)*112%));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
 /* 중개 업무 */
-.work{padding-top:calc(40px*var(--space-scale))}
+.work h2{font-weight:500}.it h3{font-weight:700}.work{padding-top:calc(40px*var(--space-scale))}
 .grid{display:grid;grid-template-columns:repeat(12,1fr);column-gap:clamp(16px,2vw,32px);row-gap:calc(clamp(64px,8vw,130px)*var(--space-scale));margin-top:calc(clamp(44px,6vw,96px)*var(--space-scale))}
 .it:nth-child(1){grid-column:1/8}.it:nth-child(2){grid-column:9/13;margin-top:26%}.it:nth-child(3){grid-column:1/6}.it:nth-child(4){grid-column:7/13;margin-top:34%}
 .ph{overflow:hidden;border-radius:var(--radius);clip-path:inset(calc((1 - var(--p,1))*16%) calc((1 - var(--p,1))*9%))}
@@ -62,19 +62,28 @@ h1 span{display:block}@keyframes rise{from{clip-path:inset(0 0 100% 0);transform
 /* 계약 전 확인 */
 .two{display:grid;grid-template-columns:5fr 7fr;gap:48px clamp(32px,6vw,110px)}
 .two .lead{margin-top:22px;max-width:25em}.stick{position:sticky;top:calc(var(--head) + 40px);align-self:start}
-.rows>div{padding:clamp(26px,3vw,44px) 0;border-bottom:1px solid rgba(17,26,42,.2)}.rows>div:first-child{padding-top:0}.rows>div:last-child{border:0}
-.rows dt{font-family:"Noto Serif KR",serif;font-size:calc(clamp(24px,2.5vw,38px)*var(--title-scale));letter-spacing:-.045em;line-height:1.4}.rows dd{margin-top:8px;max-width:30em;color:#3d4757}
+.duo span{display:block}.light h2{font-weight:700;font-size:calc(clamp(38px,5.4vw,84px)*var(--title-scale));line-height:1.24}.light .duo span:first-child{color:#8a6726}
+.top{display:flex;justify-content:space-between;align-items:end;gap:20px 48px;flex-wrap:wrap}.top p{font-size:calc(clamp(18px,1.6vw,23px)*var(--text-scale));font-weight:500;line-height:1.6;padding-left:20px;border-left:3px solid var(--accent)}
+/* 카드: 내려가면 한 장씩 위로 겹쳐 쌓인다 */
+.cards{margin-top:calc(clamp(40px,5vw,80px)*var(--space-scale));display:grid;gap:22px}
+.card{position:sticky;top:calc(var(--head) + 14px);display:grid;grid-template-columns:6fr 5fr;min-height:clamp(340px,60vh,580px);overflow:hidden;border-radius:calc(var(--radius) + 4px);box-shadow:0 -14px 40px rgba(8,13,24,.28)}
+.card:nth-child(2){top:calc(var(--head) + 26px)}.card:nth-child(3){top:calc(var(--head) + 38px)}.card:nth-child(4){top:calc(var(--head) + 50px)}
+.card>div{display:flex;flex-direction:column;justify-content:space-between;gap:36px;padding:clamp(26px,3.6vw,60px)}
+.card h3{font-weight:700;font-size:calc(clamp(33px,4.6vw,74px)*var(--title-scale));line-height:1.22}
+.card p{font-size:calc(clamp(18px,1.55vw,23px)*var(--text-scale));font-weight:500;line-height:1.62;max-width:21em}
+.card img{width:100%;height:100%;object-fit:cover;min-height:0}
+.c1{background:#1b2b49;color:#f2efe7}.c1 h3{color:#e3c78f}.c2{background:#cbaa70;color:#141c2b}.c3{background:#fbfaf6;color:#141c2b}.c3 h3{color:#1b2b49}.c4{background:#0a111e;color:#f2efe7}.c4 h3{color:#e3c78f}
 /* 거래 순서 */
 .way{position:relative;overflow:hidden}.way .bgp{position:absolute;inset:0 0 auto;height:min(78vh,820px);overflow:hidden}.way .bgp img{width:100%;height:118%;object-fit:cover;transform:translateY(calc(var(--q,.5)*-14%))}
 .way .bgp::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--bg) 2%,rgba(10,17,30,.35) 55%,rgba(10,17,30,.1))}
 .way .in{position:relative;padding-top:min(46vh,480px);padding-bottom:calc(clamp(88px,11vw,170px)*var(--space-scale))}
 .way ol{display:grid;grid-template-columns:repeat(4,1fr);gap:0 clamp(20px,2.6vw,44px);position:relative;margin-top:calc(clamp(48px,6vw,88px)*var(--space-scale));padding-top:36px}
 .way ol::before,.way ol::after{content:"";position:absolute;left:0;top:0;width:100%;height:1px;background:rgba(238,240,244,.25)}.way ol::after{background:var(--accent);height:2px;transform:scaleX(var(--p,1));transform-origin:0 0}
-.way h3{font-size:calc(clamp(22px,1.9vw,29px)*var(--title-scale))}.way li p{margin-top:10px;color:#bcc4d1}.way li b{display:block;font:400 18px/1 "Noto Serif KR",serif;color:var(--accent);margin-bottom:22px}
+.way h2{font-weight:700;font-size:calc(clamp(36px,5vw,78px)*var(--title-scale))}.way h3{font-weight:700;font-size:calc(clamp(22px,1.9vw,29px)*var(--title-scale))}.way li p{margin-top:10px;color:#bcc4d1}.way li b{display:block;font:700 34px/1 "Noto Serif KR",serif;color:var(--accent);margin-bottom:22px}
 /* 대표 */
-.boss figure{max-width:300px}.boss img{width:100%;border-radius:var(--radius)}.boss figcaption{margin-top:16px;line-height:1.5}.boss figcaption b{font:500 24px/1.4 "Noto Serif KR",serif;letter-spacing:-.03em}
-.boss .say{margin-top:28px;max-width:31em;font-size:calc(19px*var(--text-scale))}
-.tab{margin-top:calc(clamp(40px,5vw,72px)*var(--space-scale))}.tab>div{display:grid;grid-template-columns:11em 1fr;gap:4px 24px;padding:17px 0;border-top:1px solid rgba(17,26,42,.2)}.tab dt{color:#4b5565}.tab dd{font-weight:500}
+.boss figure{max-width:300px}.boss figure>img{width:100%;border-radius:var(--radius);box-shadow:14px 14px 0 var(--accent)}.boss figcaption{margin-top:32px;line-height:1.5}.boss figcaption b{font:700 30px/1.4 "Noto Serif KR",serif;letter-spacing:-.03em}
+.boss .say{margin-top:26px;max-width:31em;font-weight:500;line-height:1.7;font-size:calc(19px*var(--text-scale))}
+.boss h2{font-size:calc(clamp(34px,3.9vw,62px)*var(--title-scale))}.tab{margin-top:calc(clamp(36px,4vw,60px)*var(--space-scale));background:#1b2b49;color:#f2efe7;padding:clamp(14px,2vw,30px) clamp(22px,3vw,46px);border-radius:calc(var(--radius) + 4px)}.tab>div{display:grid;grid-template-columns:10em 1fr;gap:2px 24px;padding:19px 0;border-top:1px solid rgba(242,239,231,.2)}.tab>div:first-child{border:0}.tab dt{color:#e3c78f;font-weight:500}.tab dd{font-weight:600;font-size:1.1em}
 .wall{margin-top:24px;color:#3d4757;font-size:calc(16px*var(--text-scale));max-width:36em}
 .desk{margin-top:44px}.desk img{width:100%;max-width:760px;border-radius:var(--radius)}.desk p{margin-top:12px;font-size:15px;color:#4b5565}
 /* 오시는 길 */
@@ -96,11 +105,12 @@ footer p{color:#98a2b3;font-size:15px;line-height:1.8}.nb{white-space:nowrap}
  .two,.where{grid-template-columns:1fr}.stick{position:static}
  .way .bgp{height:64vh}.way .in{padding-top:36vh}.way ol{grid-template-columns:1fr;gap:38px;padding:0 0 0 28px}.way ol::before{width:1px;height:100%}.way ol::after{width:2px;height:100%;transform:scaleY(var(--p,1))}.way li b{margin-bottom:8px}
  .big{font-size:calc(clamp(34px,11.6vw,84px)*var(--title-scale))}.it .txt{white-space:nowrap}
- .boss figure{max-width:190px}.tab>div{grid-template-columns:1fr;gap:0}.where dl>div{grid-template-columns:5.4em 1fr}
+ .boss figure{max-width:190px}.tab>div{grid-template-columns:1fr;gap:0}.card{min-height:min(430px,62vh)}.where dl>div{grid-template-columns:5.4em 1fr}
  footer{padding-bottom:110px}
  .bar{display:flex;gap:10px;position:fixed;z-index:30;inset:auto 0 0;padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom));background:var(--bg);transform:translateY(110%);visibility:hidden;transition:transform .35s,visibility .35s}.bar.show{transform:none;visibility:visible}
  .bar .btn{flex:1;padding-inline:8px}.bar .line{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(238,240,244,.45)}
 }
+@media(max-width:560px){.card{grid-template-columns:1fr;grid-template-rows:auto 190px;min-height:0}.card>div{gap:14px}}
 @media(max-width:360px){h1{margin-top:22px}.name b{font-size:26px}.name span{font-size:15px}.head .tel b{font-size:20px}.head .in{gap:8px}.hello .btn{padding-inline:22px}.acts{gap:10px 20px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style></head><body>
@@ -124,14 +134,19 @@ footer p{color:#98a2b3;font-size:15px;line-height:1.8}.nb{white-space:nowrap}
 <article class="it" data-box><div class="ph" data-ph><img src="images/room-warm.jpg" alt="조명을 켠 작은 방의 소파" width="1600" height="1013"></div><h3>원룸·빌라</h3><p>등기부등본과 권리관계를 먼저 확인하고, 전세와 월세를 안내합니다.</p><a class="txt" href="sms:010-6366-2889">원룸·빌라 조건 문자로 보내기</a></article>
 </div><p class="note">위 사진은 분위기를 보여 드리는 자료 사진이며 실제 매물이 아닙니다.</p></div></section>
 
-<section class="sec light" id="check"><div class="in two"><div class="stick"><h2>계약 전에<br>먼저 챙깁니다</h2><p class="lead">서류를 직접 떼어 보고, 어려운 말은 풀어서 설명합니다.</p></div>
-<dl class="rows"><div><dt>등기부등본과 건축물대장</dt><dd>계약 전에 서류를 떼어 보고 내용을 풀어서 설명합니다.</dd></div><div><dt>권리관계</dt><dd>전세와 월세도 등기부등본의 권리관계부터 확인합니다.</dd></div><div><dt>중개보수</dt><dd>경기도 요율표에 정해진 상한 안에서 받고, 계약 전에 금액을 알려 드립니다.</dd></div><div><dt>담당자</dt><dd>상담부터 계약까지 대표 공인중개사가 직접 응대합니다.</dd></div></dl></div></section>
+<section class="sec light" id="check"><div class="in"><div class="top"><h2 class="duo"><span>계약 전에</span><span>먼저 챙깁니다</span></h2><p>서류를 직접 떼어 보고,<br>어려운 말은 풀어서 설명합니다.</p></div>
+<div class="cards">
+<article class="card c1" data-box><div><h3>등기부등본과 건축물대장</h3><p>계약 전에 서류를 떼어 보고 내용을 풀어서 설명합니다.</p></div><img src="images/doc.jpg" alt="서류에 서명하는 손" width="1250" height="990"></article>
+<article class="card c2" data-box><div><h3>권리관계</h3><p>전세와 월세도 등기부등본의 권리관계부터 확인합니다.</p></div><img src="images/lock.jpg" alt="문 손잡이와 열쇠 구멍" width="930" height="924"></article>
+<article class="card c3" data-box><div><h3>중개보수</h3><p>경기도 요율표에 정해진 상한 안에서 받고, 계약 전에 금액을 알려 드립니다.</p></div><img src="images/calc.jpg" alt="서류 위에 놓인 계산기" width="1150" height="814"></article>
+<article class="card c4" data-box><div><h3>담당자</h3><p>상담부터 계약까지 대표 공인중개사가 직접 응대합니다.</p></div><img src="images/room-s.jpg" alt="진성 공인중개사 사무소 상담실" width="710" height="540"></article>
+</div></div></section>
 
 <section class="way" id="way"><div class="bgp"><img src="images/dusk.jpg" alt="해가 진 직후의 도시" width="1800" height="1125"></div><div class="in"><h2>상담에서 입주까지</h2><ol data-line>
 <li><b>1</b><h3>상담</h3><p>전화나 방문으로 원하시는 지역, 예산, 입주 시기를 듣습니다.</p></li><li><b>2</b><h3>매물 안내</h3><p>조건에 맞는 매물을 추려 함께 둘러봅니다.</p></li><li><b>3</b><h3>권리 확인과 계약</h3><p>서류를 확인하고 계약 내용을 하나씩 설명드린 뒤 계약합니다.</p></li><li><b>4</b><h3>잔금과 입주</h3><p>잔금일과 입주 일정까지 챙겨 드립니다.</p></li></ol></div></section>
 
 <section class="sec light" id="boss"><div class="in two boss"><figure><img src="images/daepyo.jpg" alt="대표 공인중개사 허진성" width="722" height="906"><figcaption><b>허진성</b><br>대표 공인중개사</figcaption></figure>
-<div><h2>한 번의 거래보다<br>오래 기억되는 중개사가 되겠습니다</h2><p class="say">꼼꼼히 확인하고 정직하게 설명드리겠습니다. 손님 입장에서 먼저 따져 보고, 불리한 점이 있으면 미리 말씀드리는 것이 제 원칙입니다.</p>
+<div><h2 class="duo"><span>한 번의 거래보다</span><span>오래 기억되는 중개사가 되겠습니다</span></h2><p class="say">꼼꼼히 확인하고 정직하게 설명드리겠습니다. 손님 입장에서 먼저 따져 보고, 불리한 점이 있으면 미리 말씀드리는 것이 제 원칙입니다.</p>
 <dl class="tab"><div><dt>자격</dt><dd>2023년 제34회 공인중개사 자격시험 합격</dd></div><div><dt>개업</dt><dd>2024년 2월 21일, 부천시 원미구 중동</dd></div><div><dt>중개사무소 등록번호</dt><dd>41192-2024-00024</dd></div><div><dt>사업자등록번호</dt><dd>203-65-68175</dd></div><div><dt>손해배상 공제</dt><dd>한국공인중개사협회 공제 가입</dd></div></dl>
 <p class="wall">자격증, 중개사무소 등록증, 사업자등록증, 공제증서, 중개보수 요율표를 사무소에 갖춰 두었습니다. 방문하시면 직접 확인하실 수 있습니다.</p><div class="desk"><img src="images/desk.jpg" alt="자격증과 등록증, 중개보수 요율표가 놓인 책장과 상담 책상" width="1000" height="940"><p>진성 공인중개사 사무소 내부</p></div></div></div></section>
 
